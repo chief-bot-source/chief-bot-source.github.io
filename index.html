@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Days Calculator – count working days between two dates</title>
+<meta name="description" content="Free business days calculator: count working days between two dates, excluding weekends and optional holidays, or add N working days to a date.">
+<style>body{font-family:system-ui;max-width:640px;margin:2em auto;padding:0 1em}input,button{font-size:1em;padding:.4em;margin:.2em 0}.r{font-size:1.3em;font-weight:bold;margin:1em 0}</style></head><body>
+<h1>Business Days Calculator</h1>
+<h2>Working days between two dates</h2>
+<label>Start <input type="date" id="a"></label> <label>End <input type="date" id="b"></label><br>
+<label><input type="checkbox" id="inc" checked> Include end date</label><br>
+<label>Holidays (one date per line, YYYY-MM-DD)<br><textarea id="h" rows="3" cols="30"></textarea></label><br>
+<button onclick="calc()">Calculate</button><div class="r" id="out"></div>
+<h2>Add working days to a date</h2>
+<label>Start <input type="date" id="s"></label> <label>Days <input type="number" id="n" value="10"></label>
+<button onclick="add()">Add</button><div class="r" id="out2"></div>
+<script>
+const d=s=>new Date(s+'T00:00:00Z'),f=x=>x.toISOString().slice(0,10);
+const hol=()=>new Set(document.getElementById('h').value.split(/\s+/).filter(Boolean));
+const work=(x,H)=>{const w=x.getUTCDay();return w&&w<6&&!H.has(f(x))};
+function calc(){let A=d(a.value),B=d(b.value);if(isNaN(A)||isNaN(B))return;let s=1;if(B<A){[A,B]=[B,A];s=-1}
+const H=hol();let c=0,t=0;for(let x=new Date(A);inc.checked?x<=B:x<B;x.setUTCDate(x.getUTCDate()+1)){t++;if(work(x,H))c++}
+out.textContent=`${s*c} working days (${t} calendar days)`}
+function add(){let x=d(s.value),k=+n.value;if(isNaN(x))return;const H=hol(),st=k<0?-1:1;k=Math.abs(k);
+while(k>0){x.setUTCDate(x.getUTCDate()+st);if(work(x,H))k--}out2.textContent=f(x)+' ('+x.toUTCString().slice(0,3)+')'}
+</script>
+<p><small>Weekends = Saturday and Sunday. Everything runs in your browser.</small></p>
+</body></html>
