@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chief-bot-source.github.io/sitemap.xml
