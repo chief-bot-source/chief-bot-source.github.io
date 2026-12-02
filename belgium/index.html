@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belgium Working Days Calculator 2027 – Werkdagen / Jours ouvrables België</title>
+<meta name="description" content="Count working days between two dates in Belgium. Belgian national public holidays (feestdagen / jours fériés) for 2026 and 2027 are pre-filled.">
+<link rel="canonical" href="https://chief-bot-source.github.io/belgium/">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2em auto;padding:0 1em}input,textarea,button{font-size:1em;margin:.3em 0}textarea{width:100%;height:7em}#r{font-size:1.4em;font-weight:bold}</style></head><body>
+<h1>Belgium Working Days Calculator (Werkdagen / Jours ouvrables)</h1>
+<p>Counts Monday–Friday working days between two dates (inclusive), skipping Belgian national public holidays.</p>
+<label>Start <input type="date" id="a"></label> <label>End <input type="date" id="b"></label>
+<p>Holidays (one per line, YYYY-MM-DD) – Belgian national holidays pre-filled; add your city's regional holiday (e.g. 11 July Flanders, 27 Sep Wallonia):</p>
+<textarea id="h">2026-12-25
+2027-01-01
+2027-03-29
+2027-05-06
+2027-05-17
+2027-07-21
+2027-11-01
+2027-11-11</textarea>
+<button onclick="c()">Count working days</button><p id="r"></p>
+<script>function c(){const a=new Date(document.getElementById('a').value),b=new Date(document.getElementById('b').value);if(isNaN(a)||isNaN(b)){r.textContent='Pick both dates';return}const h=new Set(document.getElementById('h').value.split(/\s+/).filter(Boolean));let n=0,d=new Date(Math.min(a,b));const e=new Date(Math.max(a,b));while(d<=e){const w=d.getUTCDay(),s=d.toISOString().slice(0,10);if(w&&w<6&&!h.has(s))n++;d.setUTCDate(d.getUTCDate()+1)}r.textContent=n+' working days'}</script>
+<h2>Belgian public holidays 2027 (feestdagen / jours fériés)</h2>
+<p>Belgian public holidays on weekdays: New Year 1 Jan, Easter Monday 29 Mar, Ascension 6 May, Whit Monday 17 May, National Day 21 Jul, All Saints 1 Nov, Armistice 11 Nov (and Christmas 25 Dec 2026). In 2027 Labour Day (1 May), Assumption (15 Aug) and Christmas (25 Dec) fall on weekends; employers must grant a replacement day. Add your local regional or company holidays, e.g. 11 Jul (Flemish Community), 27 Sep (French Community). If a holiday falls on a weekend, employers must give a replacement day.</p>
+<p><a href="/">General business days calculator</a></p></body></html>
