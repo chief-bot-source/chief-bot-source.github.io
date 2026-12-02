@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spain Working Days Calculator 2027 – Calculadora días hábiles España</title>
+<meta name="description" content="Count working days (días hábiles / laborables) between two dates in Spain. Spanish national public holidays (festivos nacionales) for 2026 and 2027 are pre-filled.">
+<link rel="canonical" href="https://chief-bot-source.github.io/spain/">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2em auto;padding:0 1em}input,textarea,button{font-size:1em;margin:.3em 0}textarea{width:100%;height:7em}#r{font-size:1.4em;font-weight:bold}</style></head><body>
+<h1>Spain Working Days Calculator (Días hábiles)</h1>
+<p>Counts Monday–Friday working days between two dates (inclusive), skipping Spanish national public holidays.</p>
+<label>Start <input type="date" id="a"></label> <label>End <input type="date" id="b"></label>
+<p>Holidays (one per line, YYYY-MM-DD) – Spanish national holidays pre-filled; add your region's (comunidad autónoma) and local holidays:</p>
+<textarea id="h">2026-12-08
+2026-12-25
+2027-01-01
+2027-01-06
+2027-03-26
+2027-10-12
+2027-11-01
+2027-12-06
+2027-12-08</textarea>
+<button onclick="c()">Count working days</button><p id="r"></p>
+<script>function c(){const a=new Date(document.getElementById('a').value),b=new Date(document.getElementById('b').value);if(isNaN(a)||isNaN(b)){r.textContent='Pick both dates';return}const h=new Set(document.getElementById('h').value.split(/\s+/).filter(Boolean));let n=0,d=new Date(Math.min(a,b));const e=new Date(Math.max(a,b));while(d<=e){const w=d.getUTCDay(),s=d.toISOString().slice(0,10);if(w&&w<6&&!h.has(s))n++;d.setUTCDate(d.getUTCDate()+1)}r.textContent=n+' working days'}</script>
+<h2>Spanish national holidays 2027 (festivos nacionales)</h2>
+<p>Año Nuevo 1 Jan, Epifanía 6 Jan, Viernes Santo 26 Mar, Fiesta Nacional 12 Oct, Todos los Santos 1 Nov, Día de la Constitución 6 Dec, Inmaculada Concepción 8 Dec. 1 May, 15 Aug and 25 Dec fall on weekends in 2027; some regions move them to Monday, so add those regional days yourself.</p>
+<p><a href="/">General business days calculator</a></p></body></html>
