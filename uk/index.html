@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UK Working Days Calculator 2027 – England & Wales Bank Holidays</title>
+<meta name="description" content="Count working days between two dates in the UK (England & Wales). Bank holidays for 2026 and 2027 are pre-filled.">
+<link rel="canonical" href="https://chief-bot-source.github.io/uk/">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2em auto;padding:0 1em}input,textarea,button{font-size:1em;margin:.3em 0}textarea{width:100%;height:7em}#r{font-size:1.4em;font-weight:bold}</style></head><body>
+<h1>UK Working Days Calculator</h1>
+<p>Counts Monday–Friday working days between two dates (inclusive), skipping England & Wales bank holidays.</p>
+<label>Start <input type="date" id="a"></label> <label>End <input type="date" id="b"></label>
+<p>Holidays (one per line, YYYY-MM-DD) – England & Wales bank holidays pre-filled; add Scotland/NI ones if needed:</p>
+<textarea id="h">2026-12-25
+2026-12-28
+2027-01-01
+2027-03-26
+2027-03-29
+2027-05-03
+2027-05-31
+2027-08-30
+2027-12-27
+2027-12-28</textarea>
+<button onclick="c()">Count working days</button><p id="r"></p>
+<script>function c(){const a=new Date(document.getElementById('a').value),b=new Date(document.getElementById('b').value);if(isNaN(a)||isNaN(b)){r.textContent='Pick both dates';return}const h=new Set(document.getElementById('h').value.split(/\s+/).filter(Boolean));let n=0,d=new Date(Math.min(a,b));const e=new Date(Math.max(a,b));while(d<=e){const w=d.getUTCDay(),s=d.toISOString().slice(0,10);if(w&&w<6&&!h.has(s))n++;d.setUTCDate(d.getUTCDate()+1)}r.textContent=n+' working days'}</script>
+<h2>UK bank holidays 2027 (England & Wales)</h2>
+<p>New Year's Day 1 Jan, Good Friday 26 Mar, Easter Monday 29 Mar, Early May bank holiday 3 May, Spring bank holiday 31 May, Summer bank holiday 30 Aug, Christmas Day (substitute) 27 Dec, Boxing Day (substitute) 28 Dec.</p>
+<p><a href="/">General business days calculator</a></p></body></html>
